@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="120" y1="112" x2="630" y2="532" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#EAF3FA"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="247" y1="178" x2="509" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1769AA"/>
+      <stop offset="1" stop-color="#159A8C"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="374" y1="334" x2="493" y2="542" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1769AA"/>
+      <stop offset="1" stop-color="#102A43"/>
+    </linearGradient>
+    <filter id="shadow" x="86" y="58" width="594" height="526" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="16"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.0627 0 0 0 0 0.1647 0 0 0 0 0.2627 0 0 0 0.14 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <circle cx="380" cy="310" r="278" fill="#E9F4F7"/>
+  <circle cx="380" cy="310" r="236" stroke="#C9E0E7" stroke-width="2" stroke-dasharray="4 12"/>
+  <g filter="url(#shadow)">
+    <rect x="122" y="94" width="516" height="414" rx="34" fill="url(#panel)"/>
+    <rect x="152" y="124" width="456" height="354" rx="24" fill="#fff"/>
+    <rect x="178" y="151" width="202" height="18" rx="9" fill="#102A43"/>
+    <rect x="178" y="180" width="150" height="10" rx="5" fill="#CAD8E4"/>
+    <rect x="178" y="220" width="193" height="222" rx="18" fill="#F5F8FC"/>
+    <rect x="198" y="243" width="112" height="12" rx="6" fill="#102A43"/>
+    <rect x="198" y="267" width="144" height="8" rx="4" fill="#D6E0E8"/>
+    <rect x="198" y="285" width="132" height="8" rx="4" fill="#D6E0E8"/>
+    <rect x="198" y="303" width="151" height="8" rx="4" fill="#D6E0E8"/>
+    <rect x="198" y="335" width="151" height="82" rx="14" fill="#E9F4F7"/>
+    <path d="M216 394V370M242 394V356M268 394V376M294 394V346M320 394V364" stroke="url(#accent)" stroke-linecap="round" stroke-width="12"/>
+    <path d="M214 410H332" stroke="#B5C9D7" stroke-linecap="round" stroke-width="3"/>
+    <rect x="393" y="220" width="188" height="222" rx="18" fill="#F7FAFC"/>
+    <circle cx="487" cy="267" r="43" fill="#E4F3F0"/>
+    <path d="M466 267.5 481 282l28-31" stroke="#159A8C" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+    <rect x="422" y="327" width="130" height="11" rx="5.5" fill="#102A43"/>
+    <rect x="438" y="350" width="98" height="8" rx="4" fill="#CAD8E4"/>
+    <rect x="429" y="376" width="116" height="37" rx="12" fill="#EAF3FA"/>
+    <circle cx="449" cy="394.5" r="7" fill="#1769AA"/>
+    <rect x="464" y="390" width="63" height="8" rx="4" fill="#8EA6B7"/>
+  </g>
+  <g>
+    <path d="M364 505c7-70 34-115 79-129 43-13 79 15 96 55l20 69-195 5Z" fill="url(#shirt)"/>
+    <path d="M416 374c-12 18-21 45-25 76l71 57 59-57c-10-42-30-69-57-79-16-6-33-5-48 3Z" fill="#fff" opacity=".92"/>
+    <path d="M447 385c9 12 19 18 31 18s22-6 31-18l15 18-45 102-46-102 14-18Z" fill="#159A8C"/>
+    <path d="M457 332c0 25 12 42 29 42 18 0 31-19 31-43v-14c0-25-14-38-31-38-18 0-30 14-30 39v14Z" fill="#D99B77"/>
+    <path d="M454 323c-6-37 14-62 45-62 23 0 38 14 42 38-18 1-28-8-35-18-10 15-26 24-52 25v17Z" fill="#102A43"/>
+    <path d="M477 343c4 4 9 6 14 6s10-2 14-6" stroke="#A76555" stroke-linecap="round" stroke-width="3"/>
+    <path d="M459 333h14M505 333h14" stroke="#102A43" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <circle cx="125" cy="215" r="22" fill="#D6AD60"/>
+  <path d="M119 215h12m-6-6v12" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+  <circle cx="630" cy="174" r="17" fill="#159A8C"/>
+  <path d="m623 174 5 5 9-10" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="621" cy="465" r="12" fill="#D6AD60" opacity=".8"/>
+</svg>

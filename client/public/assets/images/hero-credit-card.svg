@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="109" y1="119" x2="786" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF2FA"/>
+      <stop offset="1" stop-color="#E1F2F0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="238" y1="173" x2="587" y2="384" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1769AA"/>
+      <stop offset="1" stop-color="#102A43"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="496" y1="148" x2="715" y2="556" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#F2F7FA"/>
+    </linearGradient>
+    <filter id="shadow" x="124" y="116" width="670" height="529" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect x="69" y="57" width="762" height="586" rx="54" fill="url(#bg)"/>
+  <circle cx="184" cy="170" r="78" fill="#D6AD60" fill-opacity=".18"/>
+  <circle cx="737" cy="540" r="90" fill="#159A8C" fill-opacity=".11"/>
+  <rect x="492" y="119" width="225" height="445" rx="37" fill="#102A43" fill-opacity=".15" filter="url(#shadow)"/>
+  <rect x="488" y="108" width="225" height="445" rx="37" fill="url(#phone)" stroke="#fff" stroke-width="4"/>
+  <rect x="566" y="128" width="70" height="8" rx="4" fill="#D3DEE5"/>
+  <rect x="516" y="166" width="169" height="91" rx="19" fill="#F3F7FA"/>
+  <circle cx="548" cy="211" r="18" fill="#159A8C" fill-opacity=".15"/>
+  <path d="m540 211 6 6 11-13" stroke="#159A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="577" y="192" width="75" height="10" rx="5" fill="#102A43" fill-opacity=".7"/>
+  <rect x="577" y="211" width="53" height="8" rx="4" fill="#7E91A2" fill-opacity=".4"/>
+  <rect x="516" y="278" width="169" height="115" rx="19" fill="#fff" stroke="#E4EBF0" stroke-width="2"/>
+  <rect x="534" y="296" width="62" height="8" rx="4" fill="#75899A" fill-opacity=".4"/>
+  <path d="M537 360v-16h21v16m13 0v-31h21v31m13 0v-47h21v47m13 0v-25h21v25" stroke="#1769AA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="516" y="411" width="169" height="104" rx="19" fill="#EAF6F3"/>
+  <circle cx="550" cy="447" r="15" fill="#159A8C" fill-opacity=".18"/>
+  <path d="m543 447 5 5 10-11" stroke="#159A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="577" y="438" width="81" height="9" rx="4.5" fill="#102A43" fill-opacity=".68"/>
+  <rect x="577" y="457" width="63" height="8" rx="4" fill="#71879A" fill-opacity=".38"/>
+  <g transform="rotate(-12 312 330)">
+    <rect x="142" y="223" width="363" height="218" rx="25" fill="#102A43" fill-opacity=".16" filter="url(#shadow)"/>
+    <rect x="142" y="205" width="363" height="218" rx="25" fill="url(#card)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="458" cy="251" r="24" fill="#D6AD60" fill-opacity=".9"/>
+    <circle cx="431" cy="251" r="24" fill="#fff" fill-opacity=".75"/>
+    <rect x="174" y="247" width="56" height="42" rx="9" fill="#fff" fill-opacity=".2"/>
+    <path d="M187 267h30M202 252v32" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+    <rect x="174" y="327" width="172" height="13" rx="6.5" fill="#fff" fill-opacity=".84"/>
+    <rect x="174" y="356" width="106" height="10" rx="5" fill="#fff" fill-opacity=".44"/>
+    <circle cx="440" cy="366" r="5" fill="#D6AD60"/>
+    <circle cx="458" cy="366" r="5" fill="#fff" fill-opacity=".72"/>
+    <circle cx="476" cy="366" r="5" fill="#fff" fill-opacity=".45"/>
+  </g>
+  <rect x="108" y="477" width="277" height="92" rx="22" fill="#fff" stroke="#E5EDF2" stroke-width="2"/>
+  <circle cx="150" cy="523" r="22" fill="#D6AD60" fill-opacity=".2"/>
+  <path d="M141 523h18m-9-9v18" stroke="#A47E36" stroke-width="3" stroke-linecap="round"/>
+  <rect x="188" y="507" width="150" height="11" rx="5.5" fill="#102A43" fill-opacity=".72"/>
+  <rect x="188" y="529" width="112" height="9" rx="4.5" fill="#8294A3" fill-opacity=".45"/>
+</svg>
