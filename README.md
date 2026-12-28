@@ -12,7 +12,7 @@ For local development, use the single root process:
 
 Optional local settings are in `.env.local`. Keep credentials there only. The default MongoDB database is `karza_mern` on localhost.
 
-For a fresh database, temporarily set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env.local`, run `npm run init-admin`, then remove both values. Existing admins are preserved. Set `CUSTOMER_LOGIN=true` to enable existing customer accounts. Configure `SMTP_URL`, `MAIL_FROM` and `CONTACT_RECEIVER` for email delivery and password recovery.
+For a fresh database, temporarily set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env.local`, run `npm run init-admin`, then remove both values. Existing admins are preserved. Set `CUSTOMER_LOGIN=true` to enable customer accounts, login (`/customer/login`), and registration (`/customer/register`). Configure `SMTP_URL`, `MAIL_FROM` and `CONTACT_RECEIVER` for email delivery and password recovery.
 
 ## Deploy
 

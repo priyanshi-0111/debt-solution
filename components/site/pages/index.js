@@ -8,6 +8,7 @@ import Home from "./Home";
 import HowItWorks from "./HowItWorks";
 import Login from "./Login";
 import PrivacyPolicy from "./PrivacyPolicy";
+import Register from "./Register";
 import ResetPasswordToken from "./ResetPasswordToken";
 import Services from "./Services";
 import ServicesCreditCardDebtAssistance from "./ServicesCreditCardDebtAssistance";
@@ -27,6 +28,7 @@ export default {
   "how-it-works": HowItWorks,
   login: Login,
   "privacy-policy": PrivacyPolicy,
+  register: Register,
   "reset-password_token": ResetPasswordToken,
   services: Services,
   "services_credit-card-debt-assistance": ServicesCreditCardDebtAssistance,

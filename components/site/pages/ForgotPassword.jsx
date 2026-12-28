@@ -20,16 +20,20 @@ export default function ForgotPassword({ settings }) {
           <h1>Admin Password Recovery</h1>{" "}
           <Form method="POST" action="/forgot-password" className="form-grid">
             <div className="field full">
-              <label>Admin Email Address</label>
+              <label htmlFor="forgot-email">Admin Email Address</label>
               <input
+                id="forgot-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 defaultValue=""
                 required={true}
               />
             </div>
             <div className="field full">
-              <button className="btn btn-primary">Send Admin Reset Link</button>
+              <button className="btn btn-primary" type="submit">
+                Send Admin Reset Link
+              </button>
             </div>
           </Form>
         </div>

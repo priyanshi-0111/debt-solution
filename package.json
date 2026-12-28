@@ -23,6 +23,7 @@
     "nodemailer": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "sonner": "^2.0.8",
     "tailwind-merge": "latest"
   },
   "devDependencies": {

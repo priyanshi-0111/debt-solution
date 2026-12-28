@@ -135,7 +135,8 @@ export default function Faqs({ settings }) {
               <i className="fa-solid fa-plus" aria-hidden="true" />
             </button>
             <div className="faq-answer" id="faq-fallback-8">
-              Call 8737959644 or use the contact form on this website.
+              Call {settings.phone || "8737959644"} or use the contact form on
+              this website.
             </div>
           </div>
         </div>
