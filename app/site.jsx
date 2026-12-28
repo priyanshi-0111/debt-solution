@@ -7,25 +7,57 @@ import { setup } from "../components/site/setup";
 import Admin, { Customer } from "@/components/site/Admin";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { toast } from "sonner";
+
+const COLOR_VARS = [
+  "navy",
+  "teal",
+  "gold",
+  "bg",
+  "text",
+  "header_color",
+  "footer_color",
+];
 
 export default function Site() {
   const [page, setPage] = useState();
   const [error, setError] = useState(false);
+  const [notFound, setNotFound] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
   const [pathname, setPathname] = useState(
     () => (typeof window !== "undefined" ? window.location.pathname : "/"),
   );
   const currentPath = useRef(pathname);
+  const requestIdRef = useRef(0);
+  const abortRef = useRef(null);
 
-  const loadPage = useCallback(async (path) => {
+  const loadPage = useCallback(async (path, background = false) => {
+    const requestId = ++requestIdRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    const navigationTimer = background
+      ? window.setTimeout(() => setIsNavigating(true), 180)
+      : null;
     try {
       setError(false);
+      setNotFound(false);
       const apiPath = path === "/" ? "" : path;
       const response = await fetch("/api/pages" + apiPath, {
         cache: "no-store",
+        signal: controller.signal,
       });
-      if (response.status === 404) return setError(true);
+      if (requestId !== requestIdRef.current) return;
+      if (response.status === 404) {
+        setPathname(path);
+        currentPath.current = path;
+        setNotFound(true);
+        return;
+      }
       if (!response.ok) throw Error("API request failed");
       const result = await response.json();
+      if (requestId !== requestIdRef.current) return;
       if (result.redirect) return window.location.replace(result.redirect);
       setPage(result);
       setPathname(path);
@@ -34,28 +66,50 @@ export default function Site() {
       document
         .querySelector('meta[name="description"]')
         ?.setAttribute("content", result.description || "");
+      if (background && !window.location.hash) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     } catch (reason) {
+      if (reason?.name === "AbortError") return;
+      if (requestId !== requestIdRef.current) return;
       console.error(reason);
       setError(true);
+      toast.error("Unable to load page. Please check your connection and try again.");
+    } finally {
+      if (navigationTimer !== null) window.clearTimeout(navigationTimer);
+      if (background && requestId === requestIdRef.current) {
+        setIsNavigating(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     loadPage(window.location.pathname);
+    return () => abortRef.current?.abort();
   }, [loadPage]);
 
   // Listen for Next.js client-side navigation and browser back/forward
   useEffect(() => {
+    const timers = new Set();
     const handleNavigation = () => {
       const next = window.location.pathname;
       if (next !== currentPath.current) {
         currentPath.current = next;
-        setPathname(next);
-        loadPage(next);
+        loadPage(next, true);
       }
     };
 
-    window.addEventListener("popstate", handleNavigation);
+    // Next.js may call history methods from an insertion effect. Deferring our
+    // stateful fetch handler keeps React updates out of that effect phase.
+    const scheduleNavigation = () => {
+      const timer = window.setTimeout(() => {
+        timers.delete(timer);
+        handleNavigation();
+      }, 0);
+      timers.add(timer);
+    };
+
+    window.addEventListener("popstate", scheduleNavigation);
 
     // Intercept Next.js router pushState/replaceState so Link clicks
     // trigger a data fetch instead of a full remount with loading state.
@@ -63,15 +117,17 @@ export default function Site() {
     const origReplace = history.replaceState.bind(history);
     history.pushState = (...args) => {
       origPush(...args);
-      handleNavigation();
+      scheduleNavigation();
     };
     history.replaceState = (...args) => {
       origReplace(...args);
-      handleNavigation();
+      scheduleNavigation();
     };
 
     return () => {
-      window.removeEventListener("popstate", handleNavigation);
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+      window.removeEventListener("popstate", scheduleNavigation);
       history.pushState = origPush;
       history.replaceState = origReplace;
     };
@@ -80,39 +136,54 @@ export default function Site() {
   useEffect(() => {
     if (!page) return;
     const settings = page.items?.find((item) => item.type === "settings") || {};
-    setup();
-    for (const color of [
-      "navy",
-      "teal",
-      "gold",
-      "bg",
-      "text",
-      "header_color",
-      "footer_color",
-    ]) {
-      if (/^#[a-f0-9]{6}$/i.test(settings[color] || ""))
-        document.body.style.setProperty(
-          "--" + color.replace("_", "-"),
-          settings[color],
-        );
+    const cleanup = setup();
+    for (const color of COLOR_VARS) {
+      const cssVar = "--" + color.replace("_", "-");
+      if (/^#[a-f0-9]{6}$/i.test(settings[color] || "")) {
+        document.body.style.setProperty(cssVar, settings[color]);
+      } else {
+        document.body.style.removeProperty(cssVar);
+      }
     }
-    if (settings.teal) document.body.style.setProperty("--blue", settings.teal);
-    if (settings.order) document.body.dataset.homeOrder = settings.order;
+    if (/^#[a-f0-9]{6}$/i.test(settings.teal || "")) {
+      document.body.style.setProperty("--blue", settings.teal);
+    } else {
+      document.body.style.removeProperty("--blue");
+    }
+    return cleanup;
   }, [page]);
+
+  if (notFound)
+    return (
+      <main className="flex min-h-screen w-full flex-col items-center justify-center gap-4 p-6 text-center">
+        <h1 className="text-3xl font-semibold">Page not found</h1>
+        <p>The page you are looking for does not exist or has been moved.</p>
+        <Link href="/" className="btn btn-primary">
+          Back to Home
+        </Link>
+      </main>
+    );
 
   if (error)
     return (
-      <main>
-        <h1>Unable to load the site.</h1>
-        <Button onClick={() => loadPage(window.location.pathname)}>Try again</Button>
+      <main className="flex min-h-screen w-full flex-col items-center justify-center gap-3 bg-[#102a43] p-6 text-white">
+        <h1 className="font-semibold text-white">Unable to load the site.</h1>
+        <Button
+          className="text-white"
+          onClick={() => loadPage(window.location.pathname)}
+        >
+          Try again
+        </Button>
       </main>
     );
+
   if (!page)
     return (
-      <main className="h-screen w-screen flex items-center justify-center bg-accent-foreground  ">
-        <div className="flex flex-row items-center justify-center gap-4 bg-[#747272] h-30 w-60 rounded-2xl font-semibold">
-          <p className="h-8 w-8 animate-spin border-2 border border-b-[#b2dfff] rounded-full" />
-          loading <span className="animate-pulse text-[#b2dfff]">....</span>
+      <main className="site-loader" role="status" aria-live="polite">
+        <div className="site-loader__content">
+          <img src="/images/karza-mukt-logo.webp" alt="Karza Mukt Solution" />
+          <span className="site-loader__spinner" aria-hidden="true" />
+          <p>Preparing your experience</p>
         </div>
       </main>
     );
@@ -122,8 +193,9 @@ export default function Site() {
   const list = (type) => items.filter((item) => item.type === type);
   const services = list("services");
   const slides = list("hero-slides");
+  const testimonials = list("testimonials");
   const PageComponent = pages[key];
-  const heroUrl = /^\/[a-z0-9][a-z0-9/-]*$/i.test(
+  const heroUrl = /^\/(?:[a-z0-9][a-z0-9/-]*)?$/i.test(
     settings.hero_button_url || "",
   )
     ? settings.hero_button_url
@@ -135,49 +207,62 @@ export default function Site() {
   if (dashboard)
     return (
       <main id="main-content">
-        {pathname.startsWith("/admin/") ? (
-          <Admin />
-        ) : (
-          <Customer />
-        )}
+        {pathname.startsWith("/admin/") ? <Admin /> : <Customer />}
       </main>
     );
   if (!PageComponent && !service)
     return (
-      <main>
-        <h1>Page not found</h1>
-        <Link href={"/"}>Home</Link>
+      <main className="flex min-h-screen w-full flex-col items-center justify-center gap-4 p-6 text-center">
+        <h1 className="text-3xl font-semibold">Page not found</h1>
+        <Link href="/" className="btn btn-primary">
+          Home
+        </Link>
       </main>
     );
 
   return (
-    <Layout settings={settings} services={services}>
-      {service ? (
-        <section className="section container prose">
-          <h1>{service.title}</h1>
-          <p>{service.long_description || service.description}</p>
-          <a className="btn btn-primary" href="/contact">
-            Contact Us
-          </a>
-        </section>
-      ) : (
-        <PageComponent
-          settings={settings}
-          heroUrl={heroUrl}
-          customer={pathname === "/customer/login"}
-          services={services}
-          slides={slides}
-          documents={list("documents")}
-        />
+    <>
+      {isNavigating && (
+        <div
+          className="site-navigation-loader"
+          role="status"
+          aria-label="Loading page"
+        >
+          <span />
+        </div>
       )}
-      {pathname === "/" &&
-        list("testimonials").map((item) => (
-          <blockquote key={item._id} className="testimonial-card">
-            {item.description}
-            <br />
-            <strong>{item.title}</strong>
-          </blockquote>
-        ))}
-    </Layout>
+      <Layout settings={settings} services={services}>
+        {service ? (
+          <section className="section container prose">
+            <h1>{service.title}</h1>
+            <p>{service.long_description || service.description}</p>
+            <Link className="btn btn-primary" href="/contact">
+              Contact Us
+            </Link>
+          </section>
+        ) : (
+          <PageComponent
+            settings={settings}
+            heroUrl={heroUrl}
+            customer={pathname === "/customer/login"}
+            services={services}
+            slides={slides}
+            documents={list("documents")}
+          />
+        )}
+        {pathname === "/" && testimonials.length > 0 && (
+          <section className="section section-soft">
+            <div className="container grid gap-6">
+              {testimonials.map((item) => (
+                <blockquote key={item._id} className="testimonial-card">
+                  <p>{item.description}</p>
+                  <strong>{item.title}</strong>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )}
+      </Layout>
+    </>
   );
 }

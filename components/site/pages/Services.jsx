@@ -189,7 +189,7 @@ export default function Services({ services, settings }) {
               <div className="premium-service-column col-12 col-md-6 col-lg-4">
                 <article
                   className="premium-service-card"
-                  id="debt-resolution-support"
+                  id="ongoing-debt-resolution-support"
                   aria-labelledby="service-title-5"
                 >
                   <div className="premium-service-top">

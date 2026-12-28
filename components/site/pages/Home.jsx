@@ -7,57 +7,28 @@ export default function Home({
   settings,
   heroUrl,
 }) {
-  return (
-    <>
-      {slides.length ? (
-        <Hero className="hero home-hero" slides={slides} />
-      ) : (
-        <section
-          className="hero home-hero"
-          aria-label="Karza Mukt Solution"
-          style={{
-            "--hero-background":
-              "url('/images/hero/From Debt to Financial Freedom-2.png')",
-          }}
-        >
-          <div className="container hero-content">
-            <div className="hero-copy">
-              <span className="hero-kicker">
-                <span aria-hidden="true" />
-                Debt management assistance
-              </span>
-              <h1>
-                {settings.hero_heading ||
-                  "A Clearer Path Towards Managing Your Debt"}
-              </h1>
-              <p>
-                {settings.hero_description ||
-                  "Understand your available options with transparent guidance and customer-focused support."}
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-primary" href={heroUrl || "/contact"}>
-                  {settings.hero_button_text ||
-                    "\n     Get Free Consultation\n     \n    "}
-                </a>
-                <a className="btn hero-secondary-action" href="/services">
-                  {" Explore Services "}
-                </a>
-              </div>
-              <p className="hero-disclaimer">
-                Every situation is different. Available options and outcomes
-                depend on individual circumstances and relevant terms.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-      {!settings.hide_trust && (
-        <>
-          <section
-            className="section section-soft home-trust-section"
-            aria-labelledby="trust-heading"
-            data-home-section="trust"
-          >
+  const orderList = (settings.order || "trust,about,services")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean);
+  const orderedKeys = [
+    ...orderList,
+    "trust",
+    "about",
+    "services",
+  ].filter(
+    (name, index, arr) =>
+      arr.indexOf(name) === index &&
+      ["trust", "about", "services"].includes(name),
+  );
+
+  const trustSection = !settings.hide_trust ? (
+    <section
+      key="trust"
+      className="section section-soft home-trust-section"
+      aria-labelledby="trust-heading"
+      data-home-section="trust"
+    >
             <div className="container">
               <div className="section-head">
                 <span className="section-kicker">A considered approach</span>
@@ -102,11 +73,11 @@ export default function Home({
               </div>
             </div>
           </section>
-        </>
-      )}
-      {!settings.hide_about && (
-        <>
+  ) : null;
+
+  const aboutSection = !settings.hide_about ? (
           <section
+            key="about"
             className="section home-intro-section"
             aria-labelledby="intro-heading"
             data-home-section="about"
@@ -151,11 +122,11 @@ export default function Home({
               </div>
             </div>
           </section>
-        </>
-      )}
-      {!settings.hide_services && (
-        <>
+  ) : null;
+
+  const servicesSection = !settings.hide_services ? (
           <section
+            key="services"
             className="section section-soft services-section home-services-section"
             id="services"
             aria-labelledby="services-heading"
@@ -401,7 +372,7 @@ export default function Home({
                           : "tel:8737959644"
                       }
                     >
-                      {settings.phone || "\n      \n      8737959644\n     "}
+                      {settings.phone || "8737959644"}
                     </a>
                     <a
                       href={
@@ -410,8 +381,7 @@ export default function Home({
                           : "mailto:rahul.debtresolution@gmail.com"
                       }
                     >
-                      {settings.email ||
-                        "\n      \n      rahul.debtresolution@gmail.com\n     "}
+                      {settings.email || "rahul.debtresolution@gmail.com"}
                     </a>
                   </div>
                 </div>
@@ -422,8 +392,58 @@ export default function Home({
               </div>
             </div>
           </section>
-        </>
+  ) : null;
+
+  const sectionsByName = {
+    trust: trustSection,
+    about: aboutSection,
+    services: servicesSection,
+  };
+
+  return (
+    <>
+      {slides.length ? (
+        <Hero className="hero home-hero" slides={slides} />
+      ) : (
+        <section
+          className="hero home-hero"
+          aria-label="Karza Mukt Solution"
+          style={{
+            "--hero-background":
+              "url('/images/hero/From Debt to Financial Freedom-2.png')",
+          }}
+        >
+          <div className="container hero-content">
+            <div className="hero-copy">
+              <span className="hero-kicker">
+                <span aria-hidden="true" />
+                Debt management assistance
+              </span>
+              <h1>
+                {settings.hero_heading ||
+                  "A Clearer Path Towards Managing Your Debt"}
+              </h1>
+              <p>
+                {settings.hero_description ||
+                  "Understand your available options with transparent guidance and customer-focused support."}
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href={heroUrl || "/contact"}>
+                  {settings.hero_button_text || "Get Free Consultation"}
+                </a>
+                <a className="btn hero-secondary-action" href="/services">
+                  Explore Services
+                </a>
+              </div>
+              <p className="hero-disclaimer">
+                Every situation is different. Available options and outcomes
+                depend on individual circumstances and relevant terms.
+              </p>
+            </div>
+          </div>
+        </section>
       )}
+      {orderedKeys.map((name) => sectionsByName[name])}
       <section
         className="section process-section"
         aria-labelledby="process-section-title"
@@ -541,8 +561,7 @@ export default function Home({
           </div>
           <div className="process-section-action">
             <a className="btn process-cta" href="/contact">
-              {settings.process_cta_text ||
-                "\n                Get Started Today \n            "}
+              {settings.process_cta_text || "Get Started Today"}
             </a>
           </div>
         </div>
@@ -616,7 +635,7 @@ export default function Home({
               className="home-final-phone"
               href={settings.phone ? "tel:" + settings.phone : "tel:8737959644"}
             >
-              {settings.phone || "\n    \n    8737959644\n   "}
+              {settings.phone || "8737959644"}
             </a>
           </div>
         </div>

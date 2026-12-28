@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React from "react";
 import { ThemeToggleButton2 as ThemeToggleButton } from "@/components/ui/skiper-ui/skiper4";
 export default function Layout({ services, children, settings }) {
+  const pathname = usePathname() || "/";
   return (
     <>
         <header className="site-header">
@@ -32,13 +34,13 @@ export default function Layout({ services, children, settings }) {
               aria-label="Main navigation"
             >
               <Link
-                className={location.pathname === "/" ? "active" : undefined}
+                className={pathname === "/" ? "active" : undefined}
                 href="/"
               >
                 Home
               </Link>
               <Link
-                className={location.pathname === "/about" ? "active" : undefined}
+                className={pathname === "/about" ? "active" : undefined}
                 href="/about"
               >
                 About Us
@@ -61,7 +63,7 @@ export default function Layout({ services, children, settings }) {
                   <Link
                     href="/services"
                     className={
-                      location.pathname === "/services" ? "active" : undefined
+                      pathname === "/services" ? "active" : undefined
                     }
                   >
                     All Services
@@ -72,7 +74,7 @@ export default function Layout({ services, children, settings }) {
                         key={s._id}
                         href={"/services/" + s.slug}
                         className={
-                          location.pathname === "/services/" + s.slug
+                          pathname === "/services/" + s.slug
                             ? "active"
                             : undefined
                         }
@@ -85,7 +87,7 @@ export default function Layout({ services, children, settings }) {
                       <Link
                         href="/services/credit-card-debt-assistance"
                         className={
-                          location.pathname ===
+                          pathname ===
                           "/services/credit-card-debt-assistance"
                             ? "active"
                             : undefined
@@ -96,7 +98,7 @@ export default function Layout({ services, children, settings }) {
                       <Link
                         href="/services/personal-loan-debt-assistance"
                         className={
-                          location.pathname ===
+                          pathname ===
                           "/services/personal-loan-debt-assistance"
                             ? "active"
                             : undefined
@@ -107,7 +109,7 @@ export default function Layout({ services, children, settings }) {
                       <Link
                         href="/services/debt-resolution-support"
                         className={
-                          location.pathname ===
+                          pathname ===
                           "/services/debt-resolution-support"
                             ? "active"
                             : undefined
@@ -118,7 +120,7 @@ export default function Layout({ services, children, settings }) {
                       <Link
                         href="/services/multiple-loan-management"
                         className={
-                          location.pathname ===
+                          pathname ===
                           "/services/multiple-loan-management"
                             ? "active"
                             : undefined
@@ -129,7 +131,7 @@ export default function Layout({ services, children, settings }) {
                       <Link
                         href="/services/financial-consultation"
                         className={
-                          location.pathname === "/services/financial-consultation"
+                          pathname === "/services/financial-consultation"
                             ? "active"
                             : undefined
                         }
@@ -142,7 +144,7 @@ export default function Layout({ services, children, settings }) {
               </div>
               <Link
                 className={
-                  location.pathname === "/how-it-works" ? "active" : undefined
+                  pathname === "/how-it-works" ? "active" : undefined
                 }
                 href="/how-it-works"
               >
@@ -150,14 +152,14 @@ export default function Layout({ services, children, settings }) {
               </Link>
               <Link
                 className={
-                  location.pathname === "/contact" ? "active" : undefined
+                  pathname === "/contact" ? "active" : undefined
                 }
                 href="/contact"
               >
                 Contact
               </Link>
             </nav>
-            <ThemeToggleButton variant="circle" start="top-right" />
+            <ThemeToggleButton />
             <div className="header-actions">
               <Link className="btn btn-primary" href="/contact">
                 Get Consultation
@@ -187,27 +189,26 @@ export default function Layout({ services, children, settings }) {
             <Link href="/about">About Us</Link>
             <Link href="/services">Services</Link>
             <Link href="/how-it-works">How It Works</Link>
-            <Link href="/how-it-works">How It Works</Link>
             <Link href="/faqs">FAQs</Link>
             <Link href="/documents">Documents</Link>
             <Link href="/contact">Contact Us</Link>
           </div>
           <div>
             <h4>Contact Details</h4>
-            <Link
+            <a
               href={settings.phone ? "tel:" + settings.phone : "tel:8737959644"}
             >
-              {settings.phone || " 8737959644"}
-            </Link>
-            <Link
+              {settings.phone || "8737959644"}
+            </a>
+            <a
               href={
                 settings.email
                   ? "mailto:" + settings.email
                   : "mailto:rahul.debtresolution@gmail.com"
               }
             >
-              {settings.email || " rahul.debtresolution@gmail.com"}
-            </Link>
+              {settings.email || "rahul.debtresolution@gmail.com"}
+            </a>
             <p>
               <i className="fa-solid fa-clock" />
               {" 24 Hours / 6 Days"}
@@ -229,9 +230,6 @@ export default function Layout({ services, children, settings }) {
             </Link>
             <Link href="/services/financial-consultation">
               Financial Consultation
-            </Link>
-            <Link href="/services/debt-resolution-support">
-              Debt Resolution Support
             </Link>
           </div>
         </div>

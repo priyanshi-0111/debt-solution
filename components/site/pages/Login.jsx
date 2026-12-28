@@ -1,11 +1,12 @@
 import React from "react";
 import { Form } from "../components";
+import Link from "next/link";
 export default function Login({ customer, settings }) {
   return (
     <>
       <section className="auth-page">
         <div className="auth-card">
-          <a
+          <Link
             className="brand auth-brand"
             href="/"
             aria-label={settings.title || undefined}
@@ -15,7 +16,7 @@ export default function Login({ customer, settings }) {
               src={settings.image || "/images/karza-mukt-logo.webp"}
               alt="Karza Mukt Solution"
             />
-          </a>
+          </Link>
           <h1>{customer ? "Customer Login" : "Admin Login"}</h1>
           <Form
             method="POST"
@@ -23,10 +24,12 @@ export default function Login({ customer, settings }) {
             className="form-grid"
           >
             <div className="field full">
-              <label>Email Address</label>
+              <label htmlFor="login-email">Email Address</label>
               <input
+                id="login-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 defaultValue=""
                 required={true}
               />
@@ -38,6 +41,7 @@ export default function Login({ customer, settings }) {
                   type="password"
                   name="password"
                   id="login-password"
+                  autoComplete="current-password"
                   required={true}
                 />
                 <button
@@ -59,11 +63,25 @@ export default function Login({ customer, settings }) {
             </div>
             <div
               className="field full"
-              style={{ display: "flex", justifyContent: "center" }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "12px",
+              }}
             >
               <button className="btn btn-primary" type="submit">
                 {customer ? "Customer Login" : "Admin Login"}
               </button>
+              {customer ? (
+                <Link className="text-link" href="/customer/register">
+                  New customer? Create an account
+                </Link>
+              ) : (
+                <Link className="text-link" href="/forgot-password">
+                  Forgot password?
+                </Link>
+              )}
             </div>
           </Form>
         </div>

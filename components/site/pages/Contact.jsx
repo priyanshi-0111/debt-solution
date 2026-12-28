@@ -1,6 +1,5 @@
 import React from "react";
 import { Form } from "../components";
-import Link from "next/link";
 export default function Contact({ settings }) {
   return (
     <>
@@ -25,13 +24,13 @@ export default function Contact({ settings }) {
             </p>
             <p>
               <i className="fa-solid fa-phone" aria-hidden="true" />{" "}
-              <Link
+              <a
                 href={
                   settings.phone ? "tel:" + settings.phone : "tel:8737959644"
                 }
               >
                 {settings.phone || "8737959644"}
-              </Link>
+              </a>
             </p>
             <p>
               <i className="fa-solid fa-envelope" aria-hidden="true" />{" "}

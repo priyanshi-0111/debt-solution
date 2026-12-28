@@ -1,4 +1,4 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 @import './admin.css';
 @import 'bootstrap/dist/css/bootstrap-grid.min.css';
 
@@ -13,9 +13,21 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
-:root{--navy:#102A43;--blue:#8E681F;--teal:#8E681F;--gold:#C99A3A;--text:#172B4D;--muted:#667085;--bg:#F5F8FC;--line:#e3ebf2;--surface:#ffffff;--surface-soft:#F5F8FC}
-html.dark{--navy:#C9A84C;--blue:#C9A84C;--teal:#C9A84C;--gold:#E0BD70;--text:#E8EEF4;--muted:#94A3B8;--bg:#0F1A26;--line:#1E3050;--surface:#111E2E;--surface-soft:#0F1A26;--shadow-soft:0 14px 38px rgba(0,0,0,.35)}
-html.dark body{background:#0D1520;color:var(--text)}
+:root{--navy:#102A43;--blue:#8E681F;--teal:#8E681F;--gold:#C99A3A;--text:#172B4D;--muted:#667085;--bg:#F5F8FC;--line:#e3ebf2;--surface:#ffffff;--surface-soft:#F5F8FC;--page-gradient:linear-gradient(135deg,#102A43,#1B4F78);--process-gradient:linear-gradient(145deg,#F8FBFE 0%,#F2F8FC 52%,#FBF9F4 100%)}
+html.dark{--navy:#0B1726;--blue:#75A7E2;--teal:#56C7B7;--gold:#E0BD70;--text:#E8EEF4;--muted:#A8B6C8;--bg:#0D1826;--line:#243B57;--surface:#142338;--surface-soft:#101D2D;--page-gradient:linear-gradient(135deg,#0B1726 0%,#163B5A 100%);--process-gradient:linear-gradient(145deg,#0D1826 0%,#10243A 52%,#142338 100%);--shadow-soft:0 14px 38px rgba(0,0,0,.35)}
+html.dark body{background:var(--bg);color:var(--text)}
+
+/* Keep the initial wait on brand, and show navigation feedback only for slower fetches. */
+.site-loader{min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--surface-soft,#F5F8FC);color:var(--text,#172B4D)}
+.site-loader__content{display:grid;justify-items:center;gap:18px}
+.site-loader__content img{display:block;width:min(230px,62vw);height:auto}
+.site-loader__spinner{width:34px;height:34px;border:3px solid var(--line,#e3ebf2);border-top-color:var(--teal,#8E681F);border-radius:50%;animation:site-loader-spin .8s linear infinite}
+.site-loader__content p{margin:0;color:var(--muted,#667085);font-size:14px;font-weight:600;letter-spacing:.02em}
+.site-navigation-loader{position:fixed;z-index:100;inset:0 0 auto;height:3px;overflow:hidden;pointer-events:none;background:color-mix(in srgb,var(--teal,#8E681F) 16%,transparent)}
+.site-navigation-loader span{display:block;width:38%;height:100%;background:var(--teal,#8E681F);animation:site-loader-progress 1s ease-in-out infinite}
+@keyframes site-loader-spin{to{transform:rotate(360deg)}}
+@keyframes site-loader-progress{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){.site-loader__spinner,.site-navigation-loader span{animation-duration:2.4s}}
 
 /* Header */
 html.dark .site-header{background:rgba(11,18,28,.97);border-bottom-color:#1E3050;box-shadow:0 2px 18px rgba(0,0,0,.35)}
@@ -32,7 +44,7 @@ html.dark .btn-outline{background:#162032;border-color:#1E3050;color:var(--text)
 
 /* Sections */
 html.dark .section-soft{background:#0F1A26}
-html.dark .process-section{background:radial-gradient(ellipse at 12% 18%,rgba(201,154,58,.07),transparent 36%),radial-gradient(ellipse at 88% 78%,rgba(201,154,58,.07),transparent 34%),linear-gradient(145deg,#0D1520 0%,#0F1A26 52%,#111820 100%)}
+html.dark .process-section{background:radial-gradient(ellipse at 12% 18%,rgba(86,199,183,.08),transparent 36%),radial-gradient(ellipse at 88% 78%,rgba(224,189,112,.08),transparent 34%),var(--process-gradient)}
 html.dark .home-intro-section{background-image:linear-gradient(rgba(13,21,32,.85),rgba(13,21,32,.85)),var(--intro-background)}
 html.dark .home-services-section{background-image:linear-gradient(rgba(13,21,32,.85),rgba(13,21,32,.85)),var(--services-background)}
 
@@ -46,7 +58,7 @@ html.dark .premium-service-card p{color:var(--muted)}
 html.dark .premium-service-top>span{color:#2A4060}
 html.dark .premium-service-actions{border-top-color:#1E3050}
 html.dark .service-consult-link{border-color:#1E3050;color:var(--text)}
-html.dark .premium-service-icon{background:linear-gradient(135deg,#162032,#1A2840)}
+html.dark .premium-service-icon{background:linear-gradient(135deg,#1B3B58,#193448)}
 html.dark .testimonial-card{background:#111E2E;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 
 /* Process cards */
@@ -67,7 +79,7 @@ html.dark .field input,html.dark .field select,html.dark .field textarea{backgro
 html.dark .field input::placeholder,html.dark .field textarea::placeholder{color:#4A6080}
 
 /* Auth */
-html.dark .auth-page{background:linear-gradient(135deg,#0A1420,#111E2E)}
+html.dark .auth-page{background:var(--page-gradient)}
 html.dark .auth-card{background:#111E2E;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 html.dark .auth-card h1{color:var(--text)}
 
@@ -86,7 +98,7 @@ html.dark .status{background:#1A2840;color:var(--text)}
 html.dark .hero-art-frame{background:rgba(17,30,46,.75);border-color:rgba(255,255,255,.1)}
 html.dark .hero-note-card{background:rgba(17,30,46,.97);border-color:rgba(255,255,255,.1)}
 html.dark .hero-note-card strong{color:var(--text)}
-html.dark .home-intro-visual{background:radial-gradient(circle at 20% 15%,rgba(201,154,58,.08),transparent 36%),linear-gradient(145deg,#111E2E,#162032);border-color:#1E3050}
+html.dark .home-intro-visual{background:radial-gradient(circle at 20% 15%,rgba(86,199,183,.10),transparent 36%),linear-gradient(145deg,#142338,#1B344C);border-color:var(--line)}
 
 /* Misc text */
 html.dark h1,html.dark h2,html.dark h3,html.dark h4{color:var(--text)}
@@ -110,6 +122,22 @@ html.dark .text-link{color:var(--gold)}
 @media(max-width:767.98px){.process-heading{margin-bottom:28px}.process-heading p{font-size:15px}.process-timeline:before{top:80px;right:auto;bottom:24px;left:60px;display:block;width:2px;height:auto;background:linear-gradient(180deg,rgba(201,154,58,.65),rgba(16,42,67,.38),rgba(214,173,96,.55))}.process-step-column{padding-inline:12px}.process-card{min-height:0;padding:22px 20px 22px 96px}.process-card-top{position:absolute;top:20px;left:14px;display:block;width:68px;height:68px;min-height:0;margin:0}.process-icon{position:absolute;top:0;left:0;width:64px;height:64px;font-size:21px}.process-number{top:0;right:-2px;left:auto;font-size:42px}.process-step-badge{position:static;display:inline-flex;margin-bottom:12px}.process-card h3{font-size:18px}.process-card p{font-size:14px}.process-section-action{margin-top:28px}.process-cta{width:min(100%,320px);min-height:50px}.process-step-column:nth-child(odd) .process-card:after{display:none}}
 @media(prefers-reduced-motion:reduce){.process-card,.process-icon,.process-cta,.process-cta i{transition:none!important}.process-card:hover,.process-card:hover .process-icon,.process-cta:hover{transform:none}.process-reveal-ready .process-card{opacity:1;transform:none}}
 .process-timeline:before{z-index:1}.process-step-column{z-index:auto}.process-card-top,.process-card h3,.process-card p{position:relative;z-index:2}@media(max-width:767.98px){.process-card-top{position:absolute}}
+
+/* Theme consistency: keep shared surfaces and gradients in one visual system. */
+.page-hero{background:var(--page-gradient)}
+.process-section{background:radial-gradient(ellipse at 12% 18%,rgba(16,42,67,.10),transparent 36%),radial-gradient(ellipse at 88% 78%,rgba(201,154,58,.10),transparent 34%),var(--process-gradient)}
+html.dark .trust-item,html.dark .service-card,html.dark .why-card,html.dark .premium-service-card,html.dark .testimonial-card,html.dark .auth-card,html.dark .form-card,html.dark .stat-card{background:var(--surface);border-color:var(--line)}
+html.dark .service-icon{background:#193448;color:var(--teal)}
+html.dark .faq-item{border-color:var(--line);background:var(--surface)}
+html.dark .field input,html.dark .field select,html.dark .field textarea{background:var(--surface-soft);border-color:var(--line)}
+html.dark .data-table{background:var(--surface);border-color:var(--line)}
+html.dark .data-table th{background:var(--surface-soft)}
+html.dark .data-table th,html.dark .data-table td{border-color:var(--line)}
+html.dark .step-number{border-color:#203850}
+html.dark .process-card{background:rgba(20,35,56,.92);border-color:rgba(117,167,226,.18)}
+html.dark .process-step-badge{background:rgba(224,189,112,.10);border-color:rgba(224,189,112,.24);color:#E0BD70}
+html.dark .process-icon{background:linear-gradient(135deg,var(--teal),#2F7F9D)}
+html.dark .services-cta,.dark .home-final-cta{background:var(--page-gradient)}
 
 /* Public-site refinement */
 
@@ -2113,4 +2141,101 @@ body:not(.admin-shell) .premium-service-card,body:not(.admin-shell) .trust-item,
     outline-offset: 1px;
 }
 
+
+
+
+/* Theme contrast fixes: keep page and admin surfaces tied to the active theme. */
+html.dark body:not(.admin-shell) .site-header {
+    background: rgba(11, 18, 28, .97);
+    color: var(--text);
+}
+html.dark .site-header .main-nav > a,
+html.dark .site-header .nav-dropdown-toggle,
+html.dark .site-header .menu-toggle {
+    color: var(--text);
+}
+html.dark .site-header .dropdown-menu {
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+html.dark .site-header .dropdown-menu a { color: var(--text); }
+html.dark .page-hero-light {
+    background:
+        radial-gradient(ellipse at 86% 22%, rgba(224, 189, 112, .08), transparent 28%),
+        linear-gradient(135deg, #142338, #101d2d);
+    color: var(--text);
+}
+html.dark .page-hero-light h1,
+html.dark .page-hero-light h2,
+html.dark .page-hero-light h3 { color: var(--text); }
+html.dark .page-hero-light p { color: var(--muted); }
+html.dark .page-hero-light .section-kicker { color: var(--gold); }
+html.dark .prose,
+html.dark .prose h1,
+html.dark .prose h2,
+html.dark .prose h3,
+html.dark .prose h4 { color: var(--text); }
+html.dark .prose p,
+html.dark .prose li { color: var(--muted); }
+html.dark .public-document-card {
+    background: var(--surface);
+    border-color: var(--line);
+}
+html.dark .public-document-card h2 { color: var(--text); }
+html.dark .public-document-card p,
+html.dark .public-document-card small { color: var(--muted); }
+html.dark .service-detail-aside,
+html.dark .contact-card { color: var(--text); }
+
+
+
+/* Admin and customer account workspace uses the shared .workspace shell. */
+html.dark .workspace {
+    background: #0d1826;
+    color: #e8eef4;
+}
+html.dark .workspace section { color: #e8eef4; }
+html.dark .workspace h1,
+html.dark .workspace h2,
+html.dark .workspace h3,
+html.dark .workspace label,
+html.dark .workspace summary { color: #e8eef4; }
+html.dark .workspace :is(form, article, details, .entry) {
+    background: #142338;
+    border-color: #243b57;
+    color: #e8eef4;
+}
+html.dark .workspace :is(input:not([type="checkbox"]), textarea, select) {
+    background: #101d2d;
+    border-color: #243b57;
+    color: #e8eef4;
+}
+html.dark .workspace input::placeholder,
+html.dark .workspace textarea::placeholder { color: #a8b6c8; }
+html.dark .workspace p,
+html.dark .workspace small { color: #a8b6c8; }
+
+
+
+/* Light mode keeps the navigation surface readable even when a saved site
+   header color is dark. */
+html:not(.dark) body:not(.admin-shell) .site-header {
+    background: rgba(255, 255, 255, .98);
+}
+html:not(.dark) .site-header .main-nav > a,
+html:not(.dark) .site-header .nav-dropdown-toggle { color: var(--text); }
+
+html.dark .home-trust-section .section-head h2,
+html.dark .home-why-section .section-head h2,
+html.dark .home-testimonials-section .section-head h2,
+html.dark .home-faq-section .section-head h2,
+html.dark .home-intro-copy h2,
+html.dark .home-services-section .section-head h2,
+html.dark .process-heading h2,
+html.dark .trust-item h3,
+html.dark .why-card h3 { color: var(--text); }
+html.dark .home-why-section {
+    background-image: linear-gradient(rgba(13, 24, 38, .72), rgba(13, 24, 38, .72)), var(--why-background);
+}
+html.dark .home-why-section .section-head p { color: var(--muted); }
 
